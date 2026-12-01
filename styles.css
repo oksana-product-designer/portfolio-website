@@ -2888,3 +2888,18 @@ body.game-active .xmas-garland-wrap { transform: translateY(-100%); opacity: 0; 
   .xmas-snowfall::before, .xmas-snowfall::after { animation: none; }
 }
 @media (max-width: 700px) { .xmas-snowfall::after { display: none; } }
+
+/* Garland bulbs: soft, slightly out-of-phase twinkle (opacity only) */
+.xmas-garland rect, .game-row-garland rect {
+  animation: bulb-twinkle 2.6s ease-in-out infinite;
+}
+.xmas-garland rect:nth-of-type(3n+2), .game-row-garland rect:nth-of-type(3n+2) { animation-delay: -0.9s; }
+.xmas-garland rect:nth-of-type(3n),   .game-row-garland rect:nth-of-type(3n)   { animation-delay: -1.7s; }
+.xmas-garland rect:nth-of-type(5n+4), .game-row-garland rect:nth-of-type(5n+4) { animation-duration: 3.4s; }
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-garland rect, .game-row-garland rect { animation: none; }
+}
