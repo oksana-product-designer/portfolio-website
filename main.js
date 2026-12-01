@@ -2,9 +2,12 @@
 // doesn't stall on network/decode (sprites are CSS backgrounds, so the browser
 // otherwise only fetches them the moment they first appear on screen).
 const GAME_SPRITES = [
-  'mario-stop', 'mario-jump', 'goomba-1', 'goomba-2', 'pipe', 'cloud',
-  'block-normal', 'block-question-1',
-  'coin-1', 'coin-2', 'coin-3', 'coin-4',
+  'christmas/mario-stop', 'christmas/mario-jump', 'christmas/goomba-1', 'christmas/goomba-2',
+  'christmas/koopa-1', 'christmas/koopa-2', 'pipe', 'cloud',
+  'christmas/block-normal', 'christmas/block-question-1', 'christmas/block-question-2',
+  'christmas/block-question-3', 'christmas/block-question-4',
+  'christmas/tree', 'christmas/trees-small', 'christmas/snow-ground',
+  'christmas/coin-1', 'christmas/coin-2', 'christmas/coin-3', 'christmas/coin-4',
   'coin-score-1', 'coin-score-2', 'coin-score-3', 'coin-score-4',
   'coinget-1', 'coinget-2', 'coinget-3', 'coinget-4', 'coinget-5', 'coinget-6', 'coinget-7', 'coinget-8'
 ];

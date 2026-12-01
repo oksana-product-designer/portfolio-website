@@ -1,3 +1,16 @@
+/* ── Christmas theme tokens: the whole palette lives here ── */
+:root {
+  --xmas-sky-top: #08102E;
+  --xmas-sky-mid: #11245C;
+  --xmas-sky-bottom: #24468E;
+  --xmas-sky: linear-gradient(180deg, var(--xmas-sky-top) 0%, var(--xmas-sky-mid) 55%, var(--xmas-sky-bottom) 100%);
+  --xmas-cloud-opacity: 0.82;
+  --xmas-snow-white: #FFFFFF;
+  --xmas-snow-body: #E8F3FF;
+  --xmas-snow-edge: #B8D2F0;
+  --header-h: 48px;
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
@@ -6,7 +19,7 @@ body {
   overflow: hidden;
   /* The game area (#gameArea) is a permanent full-viewport layer and is the
      only backdrop now — no separate static background image underneath. */
-  background: #6ea8f7;
+  background: var(--xmas-sky-top);
   cursor: url('assets/cursor-default.svg') 5 4, auto;
 }
 
@@ -200,7 +213,7 @@ body.game-active .header {
   position: fixed;
   inset: 0;
   z-index: 1;
-  background: #6ea8f7;
+  background: var(--xmas-sky);
   /* Base sprite/tile unit, fluid with viewport width so everything (ground,
      Mario, obstacles, decoration, and the idle/gameover overlay text) scales
      together — read at runtime by the game loop too, so physics/positioning
@@ -266,25 +279,28 @@ body.game-active .sidebar { display: none; }
 .game-cloud {
   width: calc(var(--tile) * 1.325); height: calc(var(--tile) * 0.95);
   background: url('assets/cloud.png') 0 0 / 100% 100% no-repeat;
+  opacity: var(--xmas-cloud-opacity);
 }
 .game-cloud-a { top: calc(var(--tile) * 2); left: 16%; }
 .game-cloud-b { top: calc(var(--tile) * 1.2); }
+/* xmas_tree (136x168) — sunk ~8px into the ground like the Figma frame */
 .game-mountain {
-  bottom: var(--tile);
-  width: calc(var(--tile) * 2.55); height: calc(var(--tile) * 1.075);
-  background: url('assets/mountain.png') 0 0 / 100% 100% no-repeat;
+  bottom: calc(var(--tile) * 0.92);
+  width: calc(var(--tile) * 1.36); height: calc(var(--tile) * 1.68);
+  background: url('assets/christmas/tree.png') 0 0 / 100% 100% no-repeat;
 }
+/* xmas_trees_small (212x88) */
 .game-grasses {
-  left: 26%;
-  bottom: var(--tile);
-  width: calc(var(--tile) * 2.975); height: calc(var(--tile) * 0.95);
-  background: url('assets/grasses.png') 0 0 / 100% 100% no-repeat;
+  left: 29.9%;
+  bottom: calc(var(--tile) * 0.92);
+  width: calc(var(--tile) * 2.12); height: calc(var(--tile) * 0.88);
+  background: url('assets/christmas/trees-small.png') 0 0 / 100% 100% no-repeat;
 }
 .game-block-float {
   left: 42%;
   bottom: calc(var(--tile) * 3.25);
   width: var(--tile); height: var(--tile);
-  background: url('assets/block-question-1.png') 0 0 / 100% 100% no-repeat;
+  background: url('assets/christmas/block-question-1.png') 0 0 / 100% 100% no-repeat;
 }
 .game-block-float-high { bottom: calc(var(--tile) * 6.45); }
 .game-block-row {
@@ -295,11 +311,31 @@ body.game-active .sidebar { display: none; }
 .game-goomba-deco {
   left: 71%;
   bottom: var(--tile);
-  width: var(--tile); height: var(--tile);
-  background: url('assets/goomba-1.png') 0 0 / 100% 100% no-repeat;
+  width: var(--tile); height: calc(var(--tile) * 1.25); /* reindeer sprite is 100x125 — visual only */
+  background: url('assets/christmas/goomba-1.png') 0 0 / 100% 100% no-repeat;
 }
-.game-tile-block { background: url('assets/block-normal.png') 0 0 / 100% 100% no-repeat; }
-.game-tile-question { background: url('assets/block-question-1.png') 0 0 / 100% 100% no-repeat; }
+.game-tile-block { background: url('assets/christmas/block-normal.png') 0 0 / 100% 100% no-repeat; }
+.game-tile-question { background: url('assets/christmas/block-question-1.png') 0 0 / 100% 100% no-repeat; }
+
+/* Ice question block sparkle: 4 frames, CSS only (decorative + gameplay blocks).
+   Used blocks (.hit) and reduced-motion users get a static frame. */
+@keyframes ice-sparkle {
+  0%   { background-image: url('assets/christmas/block-question-1.png'); }
+  25%  { background-image: url('assets/christmas/block-question-2.png'); }
+  50%  { background-image: url('assets/christmas/block-question-3.png'); }
+  75%  { background-image: url('assets/christmas/block-question-4.png'); }
+}
+.game-block-float, .game-tile-question, .game-platform.question { animation: ice-sparkle 0.8s steps(1, end) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .game-block-float, .game-tile-question, .game-platform.question { animation: none; }
+}
+
+/* Row garland (idle screen only: the row is hidden once a run starts) */
+.game-row-garland {
+  position: absolute; left: 0; bottom: calc(100% - 3px);
+  width: 100%; height: auto; overflow: visible;
+  pointer-events: none;
+}
 
 .game-ground {
   position: absolute;
@@ -307,6 +343,21 @@ body.game-active .sidebar { display: none; }
   height: var(--tile);
   background: url('assets/block-normal.png') 0 0 / var(--tile) var(--tile) repeat-x;
   image-rendering: pixelated;
+}
+/* Snow cover: pixel strip tiled at exactly 1 tile (the period main.js wraps
+   the ground scroll at). background-position-x is inherited so the snow
+   scrolls with the bricks without any JS changes. Drifts rise above the
+   ground line (negative top). */
+.game-ground::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(var(--tile) * -0.08);
+  height: calc(var(--tile) * 0.4);
+  background: url('assets/christmas/snow-ground.png') 0 0 / var(--tile) 100% repeat-x;
+  background-position-x: inherit;
+  image-rendering: pixelated;
+  pointer-events: none;
 }
 
 /* Invisible, 1 tile square — exists only so the game loop can measure the
@@ -324,16 +375,17 @@ body.game-active .sidebar { display: none; }
   pointer-events: none;
 }
 
+/* Santa hat adds 25% height above the head; hitbox (JS, TILE-based) unchanged */
 .game-mario {
   position: absolute;
   left: calc(var(--tile) * 1.2);
   bottom: var(--tile);
-  width: var(--tile); height: var(--tile);
-  background: url('assets/mario-stop.png') 0 0 / 100% 100% no-repeat;
+  width: var(--tile); height: calc(var(--tile) * 1.25);
+  background: url('assets/christmas/mario-stop.png') 0 0 / 100% 100% no-repeat;
   image-rendering: pixelated;
   z-index: 2;
 }
-.game-mario.jumping { background-image: url('assets/mario-jump.png'); }
+.game-mario.jumping { background-image: url('assets/christmas/mario-jump.png'); }
 
 .game-obstacles { position: absolute; inset: 0; }
 .game-obstacle {
@@ -343,10 +395,10 @@ body.game-active .sidebar { display: none; }
   image-rendering: pixelated;
   z-index: 2;
 }
-.game-obstacle.goomba { background: url('assets/goomba-1.png') 0 0 / 100% 100% no-repeat; }
-.game-obstacle.goomba.frame-2 { background-image: url('assets/goomba-2.png'); }
-.game-obstacle.koopa { background: url('assets/koopa-1.png') 0 0 / 100% 100% no-repeat; }
-.game-obstacle.koopa.frame-2 { background-image: url('assets/koopa-2.png'); }
+.game-obstacle.goomba { height: calc(var(--tile) * 1.25); background: url('assets/christmas/goomba-1.png') 0 0 / 100% 100% no-repeat; }
+.game-obstacle.goomba.frame-2 { background-image: url('assets/christmas/goomba-2.png'); }
+.game-obstacle.koopa { background: url('assets/christmas/koopa-1.png') 0 0 / 100% 100% no-repeat; }
+.game-obstacle.koopa.frame-2 { background-image: url('assets/christmas/koopa-2.png'); }
 
 /* ── Platforms: question + normal blocks, solid on top, question blocks
    also reactive when bonked from below ── */
@@ -357,14 +409,15 @@ body.game-active .sidebar { display: none; }
   image-rendering: pixelated;
   z-index: 2;
 }
-.game-platform.question { background: url('assets/block-question-1.png') 0 0 / 100% 100% no-repeat; }
-.game-platform.question.hit { background-image: url('assets/block-normal.png'); }
-.game-platform.normal { background: url('assets/block-normal.png') 0 0 / 100% 100% no-repeat; }
+.game-platform.question { background: url('assets/christmas/block-question-1.png') 0 0 / 100% 100% no-repeat; }
+.game-platform.question.hit { background-image: url('assets/christmas/block-normal.png'); animation: none; }
+.game-platform.normal { background: url('assets/christmas/block-normal.png') 0 0 / 100% 100% no-repeat; }
 .game-platform.pipe {
   width: calc(var(--tile) * 2.08); height: calc(var(--tile) * 1.95);
   background: url('assets/pipe.png') 0 0 / 100% 100% no-repeat;
 }
 .game-platform.bounce { animation: platform-bounce 0.25s ease; }
+.game-platform.question.bounce:not(.hit) { animation: ice-sparkle 0.8s steps(1, end) infinite, platform-bounce 0.25s ease; }
 @keyframes platform-bounce {
   0% { transform: translateY(0); }
   30% { transform: translateY(-18%); }
@@ -378,11 +431,11 @@ body.game-active .sidebar { display: none; }
   width: var(--tile); height: var(--tile);
   image-rendering: pixelated;
   z-index: 2;
-  background: url('assets/coin-1.png') 0 0 / 100% 100% no-repeat;
+  background: url('assets/christmas/coin-1.png') 0 0 / 100% 100% no-repeat;
 }
-.game-coin.f2 { background-image: url('assets/coin-2.png'); }
-.game-coin.f3 { background-image: url('assets/coin-3.png'); }
-.game-coin.f4 { background-image: url('assets/coin-4.png'); }
+.game-coin.f2 { background-image: url('assets/christmas/coin-2.png'); }
+.game-coin.f3 { background-image: url('assets/christmas/coin-3.png'); }
+.game-coin.f4 { background-image: url('assets/christmas/coin-4.png'); }
 
 /* Catch effects: a rising coinget sparkle + a coin_score flash with the
    bonus value, both transient — spawned at the catch point and removed
@@ -1787,6 +1840,7 @@ body.game-active .sidebar { display: none; }
      Mario proportions), but that's been reverted per explicit direction —
      everything is one uniform 56px size now, no exceptions. */
   .game-area { --tile: 64px; }
+  :root { --header-h: 88px; }
 
   /* Ground is 3 stacked 56px rows (168px total) on mobile, not the 1-row
      strip desktop uses — repeat in both axes instead of just repeat-x so
@@ -1812,8 +1866,8 @@ body.game-active .sidebar { display: none; }
   .game-mountain, .game-cloud-b, .game-block-row, .game-block-float-high { display: none; }
 
   .game-cloud-a { top: 150px; left: auto; right: 58px; width: 100px; height: 71px; }
-  .game-grasses { left: auto; right: 0; bottom: 88px; width: 190px; height: 40px; }
-  .game-goomba-deco { left: auto; right: 94px; bottom: 88px; }
+  .game-grasses { left: auto; right: 0; bottom: 80px; width: 120px; height: 50px; }
+  .game-goomba-deco { left: auto; right: 94px; bottom: 88px; height: 80px; }
   .game-block-float { left: auto; right: 0; bottom: 163px; width: 60px; height: 60px; }
   .game-platform { width: 60px; height: 60px; }
 
@@ -2768,4 +2822,52 @@ body.game-active .sidebar { display: none; }
   }
   .inbox-study-body { padding: 16px; gap: 28px; }
   .inbox-proto-inner { height: 42px; }
+}
+
+
+/* ── Christmas decorations (all decorative: aria-hidden, no pointer events) ── */
+.xmas-stars {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.xmas-stars .star {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--c, #fff);
+  opacity: var(--o, 1);
+  animation: star-twinkle 6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+/* 12px plus-shaped star built from two crossing bars */
+.xmas-stars .star-plus {
+  width: 12px; height: 12px;
+  background:
+    linear-gradient(var(--c, #fff), var(--c, #fff)) center / 4px 100% no-repeat,
+    linear-gradient(var(--c, #fff), var(--c, #fff)) center / 100% 4px no-repeat;
+}
+@keyframes star-twinkle {
+  0%, 100% { opacity: var(--o, 1); }
+  50%      { opacity: calc(var(--o, 1) * 0.45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-stars .star { animation: none; }
+}
+
+.xmas-garland-wrap {
+  position: fixed;
+  left: 0; right: 0;
+  top: calc(var(--header-h) - 3px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 21;
+}
+.xmas-garland { display: block; width: 100%; height: auto; overflow: visible; }
+
+@media (max-width: 700px) {
+  /* fewer stars and bulbs on narrow screens; garland drawn at ~half the
+     desktop scale so the bulbs stay visible */
+  .xmas-stars .star:not(.star-m) { display: none; }
+  .xmas-garland { width: 200%; }
+  .xmas-garland .bulb-x { display: none; }
 }
