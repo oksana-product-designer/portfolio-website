@@ -2875,3 +2875,26 @@ body.game-active .xmas-garland-wrap { transform: translateY(-100%); opacity: 0; 
   .xmas-garland { width: 200%; }
   .xmas-garland .bulb-x { display: none; }
 }
+
+/* Gentle snowfall: two pixel-flake tiles drifting down at different speeds.
+   Each moves by exactly its tile height so the loop is seamless. Decorative,
+   behind the scene, off for reduced motion, one layer on phones. */
+.xmas-snowfall { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.xmas-snowfall::before, .xmas-snowfall::after {
+  content: ''; position: absolute; inset: 0;
+  image-rendering: pixelated;
+}
+.xmas-snowfall::before {
+  background: url('assets/christmas/snow-flakes-a.png') 0 0 / 400px 400px repeat;
+  animation: snowfall-a 38s linear infinite;
+}
+.xmas-snowfall::after {
+  background: url('assets/christmas/snow-flakes-b.png') 0 0 / 300px 300px repeat;
+  animation: snowfall-b 26s linear infinite;
+}
+@keyframes snowfall-a { to { background-position: 0 400px; } }
+@keyframes snowfall-b { to { background-position: 0 300px; } }
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snowfall::before, .xmas-snowfall::after { animation: none; }
+}
+@media (max-width: 700px) { .xmas-snowfall::after { display: none; } }
