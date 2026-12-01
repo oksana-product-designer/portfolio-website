@@ -2827,34 +2827,6 @@ body.game-active .sidebar { display: none; }
 
 
 /* ── Christmas decorations (all decorative: aria-hidden, no pointer events) ── */
-.xmas-stars {
-  position: absolute; inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.xmas-stars .star {
-  position: absolute;
-  width: 4px; height: 4px;
-  background: var(--c, #fff);
-  opacity: var(--o, 1);
-  animation: star-twinkle 6s ease-in-out infinite;
-  animation-delay: var(--d, 0s);
-}
-/* 12px plus-shaped star built from two crossing bars */
-.xmas-stars .star-plus {
-  width: 12px; height: 12px;
-  background:
-    linear-gradient(var(--c, #fff), var(--c, #fff)) center / 4px 100% no-repeat,
-    linear-gradient(var(--c, #fff), var(--c, #fff)) center / 100% 4px no-repeat;
-}
-@keyframes star-twinkle {
-  0%, 100% { opacity: var(--o, 1); }
-  50%      { opacity: calc(var(--o, 1) * 0.45); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .xmas-stars .star { animation: none; }
-}
-
 .xmas-garland-wrap {
   position: fixed;
   left: 0; right: 0;
@@ -2871,7 +2843,6 @@ body.game-active .xmas-garland-wrap { transform: translateY(-100%); opacity: 0; 
 @media (max-width: 700px) {
   /* fewer stars and bulbs on narrow screens; garland drawn at ~half the
      desktop scale so the bulbs stay visible */
-  .xmas-stars .star:not(.star-m) { display: none; }
   .xmas-garland { width: 200%; }
   .xmas-garland .bulb-x { display: none; }
 }
@@ -2879,7 +2850,7 @@ body.game-active .xmas-garland-wrap { transform: translateY(-100%); opacity: 0; 
 /* Gentle snowfall: two pixel-flake tiles drifting down at different speeds.
    Each moves by exactly its tile height so the loop is seamless. Decorative,
    behind the scene, off for reduced motion, one layer on phones. */
-.xmas-snowfall { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.xmas-snowfall { position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0.8; }
 .xmas-snowfall::before, .xmas-snowfall::after {
   content: ''; position: absolute; inset: 0;
   image-rendering: pixelated;
