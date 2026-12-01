@@ -2863,6 +2863,9 @@ body.game-active .sidebar { display: none; }
   z-index: 21;
 }
 .xmas-garland { display: block; width: 100%; height: auto; overflow: visible; }
+/* hangs from the header, so it leaves with it during a run */
+.xmas-garland-wrap { transition: transform 0.25s ease, opacity 0.2s ease; }
+body.game-active .xmas-garland-wrap { transform: translateY(-100%); opacity: 0; }
 
 @media (max-width: 700px) {
   /* fewer stars and bulbs on narrow screens; garland drawn at ~half the
