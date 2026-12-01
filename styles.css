@@ -278,7 +278,7 @@ body.game-active .sidebar { display: none; }
 }
 .game-cloud {
   width: calc(var(--tile) * 1.325); height: calc(var(--tile) * 0.95);
-  background: url('assets/cloud.png') 0 0 / 100% 100% no-repeat;
+  background: url('assets/christmas/cloud.png') 0 0 / 100% 100% no-repeat;
   opacity: var(--xmas-cloud-opacity);
 }
 .game-cloud-a { top: calc(var(--tile) * 2); left: 16%; }
@@ -332,8 +332,9 @@ body.game-active .sidebar { display: none; }
 
 /* Row garland (idle screen only: the row is hidden once a run starts) */
 .game-row-garland {
-  position: absolute; left: 0; bottom: calc(100% - 3px);
-  width: 100%; height: auto; overflow: visible;
+  /* lies across the top edge of the blocks, slightly wider than the row (Figma) */
+  position: absolute; left: -0.6%; top: calc(var(--tile) * 0.02);
+  width: 101.2%; height: auto; overflow: visible; z-index: 1;
   pointer-events: none;
 }
 

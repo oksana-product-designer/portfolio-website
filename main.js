@@ -3,7 +3,7 @@
 // otherwise only fetches them the moment they first appear on screen).
 const GAME_SPRITES = [
   'christmas/mario-stop', 'christmas/mario-jump', 'christmas/goomba-1', 'christmas/goomba-2',
-  'christmas/koopa-1', 'christmas/koopa-2', 'pipe', 'cloud',
+  'christmas/koopa-1', 'christmas/koopa-2', 'pipe', 'christmas/cloud',
   'christmas/block-normal', 'christmas/block-question-1', 'christmas/block-question-2',
   'christmas/block-question-3', 'christmas/block-question-4',
   'christmas/tree', 'christmas/trees-small', 'christmas/snow-ground',
