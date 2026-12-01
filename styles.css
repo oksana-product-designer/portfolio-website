@@ -317,17 +317,37 @@ body.game-active .sidebar { display: none; }
 .game-tile-block { background: url('assets/christmas/block-normal.png') 0 0 / 100% 100% no-repeat; }
 .game-tile-question { background: url('assets/christmas/block-question-1.png') 0 0 / 100% 100% no-repeat; }
 
-/* Ice question block sparkle: 4 frames, CSS only (decorative + gameplay blocks).
-   Used blocks (.hit) and reduced-motion users get a static frame. */
-@keyframes ice-sparkle {
-  0%   { background-image: url('assets/christmas/block-question-1.png'); }
-  25%  { background-image: url('assets/christmas/block-question-2.png'); }
-  50%  { background-image: url('assets/christmas/block-question-3.png'); }
-  75%  { background-image: url('assets/christmas/block-question-4.png'); }
+/* Ice question block sparkle: a slow, soft crossfade. Frame 1 stays as the
+   base; frames 2 and 4 fade in and out on the two pseudo-elements, half a
+   cycle apart, with sine-like easing (no hard frame cuts). Used blocks
+   (.hit) and reduced-motion users get the static frame. */
+.game-tile-question { position: relative; } /* the other hosts are already positioned */
+.game-block-float::before, .game-block-float::after,
+.game-tile-question::before, .game-tile-question::after,
+.game-platform.question::before, .game-platform.question::after {
+  content: ''; position: absolute; inset: 0;
+  background: 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  opacity: 0;
+  pointer-events: none;
+  animation: ice-glow 3.6s ease-in-out infinite;
 }
-.game-block-float, .game-tile-question, .game-platform.question { animation: ice-sparkle 0.8s steps(1, end) infinite; }
+.game-block-float::before, .game-tile-question::before, .game-platform.question::before {
+  background-image: url('assets/christmas/block-question-2.png');
+}
+.game-block-float::after, .game-tile-question::after, .game-platform.question::after {
+  background-image: url('assets/christmas/block-question-4.png');
+  animation-delay: -1.8s;
+}
+@keyframes ice-glow {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 0.85; }
+}
+.game-platform.question.hit::before, .game-platform.question.hit::after { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .game-block-float, .game-tile-question, .game-platform.question { animation: none; }
+  .game-block-float::before, .game-block-float::after,
+  .game-tile-question::before, .game-tile-question::after,
+  .game-platform.question::before, .game-platform.question::after { animation: none; }
 }
 
 /* Row garland (idle screen only: the row is hidden once a run starts) */
@@ -411,14 +431,13 @@ body.game-active .sidebar { display: none; }
   z-index: 2;
 }
 .game-platform.question { background: url('assets/christmas/block-question-1.png') 0 0 / 100% 100% no-repeat; }
-.game-platform.question.hit { background-image: url('assets/christmas/block-normal.png'); animation: none; }
+.game-platform.question.hit { background-image: url('assets/christmas/block-normal.png'); }
 .game-platform.normal { background: url('assets/christmas/block-normal.png') 0 0 / 100% 100% no-repeat; }
 .game-platform.pipe {
   width: calc(var(--tile) * 2.08); height: calc(var(--tile) * 1.95);
   background: url('assets/pipe.png') 0 0 / 100% 100% no-repeat;
 }
 .game-platform.bounce { animation: platform-bounce 0.25s ease; }
-.game-platform.question.bounce:not(.hit) { animation: ice-sparkle 0.8s steps(1, end) infinite, platform-bounce 0.25s ease; }
 @keyframes platform-bounce {
   0% { transform: translateY(0); }
   30% { transform: translateY(-18%); }
